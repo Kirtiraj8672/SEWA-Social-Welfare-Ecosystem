@@ -1,5 +1,10 @@
 # SEWA — Social Welfare Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=000000)](https://sewa-social-welfare-ecosystem.onrender.com/)
+
+> **Live Demo:** https://sewa-social-welfare-ecosystem.onrender.com/  
+> *Note: Hosted on Render's free tier, so the server may take ~30 seconds to wake up on the first visit.*
+
 SEWA is a full-stack web application that brings together citizens, volunteers, NGOs, educators, hospitals, and local officials in one place. Instead of scattering fundraising, civic complaints, blood requests, animal rescue, and volunteering across separate sites and chat groups, SEWA gives each role a dedicated workflow connected to a shared database.
 
 ## Key Features
