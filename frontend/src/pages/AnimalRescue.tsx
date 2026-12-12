@@ -160,7 +160,7 @@ const AnimalRescue = () => {
 
     setLoading(true);
     try {
-      let photoUrl = 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=800&auto=format&fit=crop';
+      let photoUrl = 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800';
       if (formData.photo) {
         try {
           photoUrl = await getBase64(formData.photo);
@@ -327,7 +327,12 @@ const AnimalRescue = () => {
                     onAction={handleAction}
                   >
                     <div className="aspect-square bg-gray-100 border-2 border-black mb-4 overflow-hidden">
-                       <img src={c.photoUrl} alt={c.animalType} className="w-full h-full object-cover" />
+                       <img
+                         src={c.photoUrl || 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'}
+                         onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'; }}
+                         alt={c.animalType}
+                         className="w-full h-full object-cover"
+                       />
                     </div>
                     <p className="font-bold uppercase text-lg mb-4">{c.description}</p>
                     <div className="flex items-center gap-2 font-black">
@@ -356,7 +361,7 @@ const AnimalRescue = () => {
                         <span className="font-black uppercase">{ngo}</span>
                      </div>
                    ))}
-                   <BauhausButton variant="black" className="w-full mt-4">VIEW ALL NGOs</BauhausButton>
+                   <BauhausButton variant="black" className="w-full mt-4" onClick={() => setActiveTab('adopt')}>BROWSE NGO ADOPTIONS</BauhausButton>
                 </div>
              </div>
           </div>
@@ -378,7 +383,12 @@ const AnimalRescue = () => {
              {adoptions.map((listing) => (
                 <div key={listing._id} className="border-4 border-black bg-white flex flex-col hover:-translate-y-2 transition-transform shadow-[8px_8px_0px_0px_black]">
                    <div className="aspect-[4/3] bg-gray-100 border-b-4 border-black overflow-hidden relative">
-                      <img src={listing.photoUrl} alt={listing.animalName} className="w-full h-full object-cover" />
+                      <img
+                        src={listing.photoUrl || 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800'}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800'; }}
+                        alt={listing.animalName}
+                        className="w-full h-full object-cover"
+                      />
                       <div className="absolute top-2 right-2 bg-bauhaus-yellow border-2 border-black font-black text-[10px] uppercase px-2 py-1">
                          {listing.status}
                       </div>
@@ -450,7 +460,12 @@ const AnimalRescue = () => {
                     className="border-4 border-black bg-white flex flex-col shadow-[8px_8px_0px_0px_black]">
                     {listing?.photoUrl && (
                       <div className="aspect-[4/3] bg-gray-100 border-b-4 border-black overflow-hidden">
-                        <img src={listing.photoUrl} alt={listing.animalName} className="w-full h-full object-cover" />
+                        <img
+                        src={listing.photoUrl || 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800'}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800'; }}
+                        alt={listing.animalName}
+                        className="w-full h-full object-cover"
+                      />
                       </div>
                     )}
                     <div className="p-6 flex-grow space-y-3">

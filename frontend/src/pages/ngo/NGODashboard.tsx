@@ -553,7 +553,12 @@ const NGODashboard = () => {
                   <motion.div key={c._id} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                     className="border-4 border-bauhaus-red bg-white flex flex-col shadow-[8px_8px_0px_0px_#e63946]">
                     <div className="aspect-video bg-black overflow-hidden border-b-4 border-bauhaus-red relative">
-                      <img src={c.photoUrl} alt={c.animalType} className="w-full h-full object-cover" />
+                      <img
+                        src={c.photoUrl || 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'; }}
+                        alt={c.animalType}
+                        className="w-full h-full object-cover"
+                      />
                       <div className="absolute top-2 left-2 bg-bauhaus-red text-white text-[10px] font-black px-2 py-1 uppercase flex items-center gap-1 animate-pulse">
                         <AlertTriangle size={10} /> NEEDS RESCUE
                       </div>
@@ -590,7 +595,12 @@ const NGODashboard = () => {
                     <motion.div key={c._id} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                       className="border-4 border-black bg-white flex flex-col shadow-[8px_8px_0px_0px_black]">
                       <div className="aspect-video bg-black overflow-hidden border-b-4 border-black relative">
-                        <img src={c.photoUrl} alt={c.animalType} className="w-full h-full object-cover grayscale" />
+                        <img
+                          src={c.photoUrl || 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'}
+                          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'; }}
+                          alt={c.animalType}
+                          className="w-full h-full object-cover grayscale"
+                        />
                         <div className={`absolute top-2 left-2 text-[10px] font-black px-2 py-1 uppercase flex items-center gap-1 ${st.bg}`}>
                           {st.icon} {st.label}
                         </div>
@@ -980,7 +990,12 @@ const NGODashboard = () => {
                               <div key={c._id} className="border-2 border-black p-3 bg-white space-y-2 flex flex-col justify-between">
                                 <div className="space-y-2">
                                   <div className="aspect-video bg-black overflow-hidden border-2 border-black">
-                                    <img src={c.photoUrl} alt={c.animalType} className="w-full h-full object-cover" />
+                                    <img
+                        src={c.photoUrl || 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'}
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1548681528-6a5c45b66b42?auto=format&fit=crop&q=80&w=800'; }}
+                        alt={c.animalType}
+                        className="w-full h-full object-cover"
+                      />
                                   </div>
                                   <div className="flex justify-between items-center">
                                     <span className="font-black uppercase text-sm">{c.animalType}</span>

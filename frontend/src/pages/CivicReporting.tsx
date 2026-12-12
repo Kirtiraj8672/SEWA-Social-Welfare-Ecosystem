@@ -176,8 +176,8 @@ const CivicReporting = () => {
     <div className="space-y-12 pb-24">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-4 border-black pb-8">
         <div>
-          <h1 className="bauhaus-header text-7xl uppercase">Civic System</h1>
-          <p className="text-xl font-bold uppercase mt-2">MUNICIPAL TRANSPARENCY PIPELINE</p>
+          <h1 className="bauhaus-header text-7xl uppercase">Civic Reporting</h1>
+          <p className="text-xl font-bold uppercase mt-2">REPORT LOCAL ISSUES & TRACK REPAIRS</p>
         </div>
         <BauhausButton variant="black" onClick={() => setIsReporting(true)}>REPORT NEW ISSUE +</BauhausButton>
       </div>
@@ -398,7 +398,12 @@ const CivicReporting = () => {
               {myReports.map((report) => (
                 <div key={report.id} className="border-b-2 border-r-2 border-black flex flex-col md:flex-row group">
                   <div className="w-full md:w-48 aspect-video relative bg-black overflow-hidden shrink-0">
-                    <img src={report.photoUrl} alt={report.category} className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-500" />
+                    <img
+                      src={report.photoUrl || 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'}
+                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'; }}
+                      alt={report.category}
+                      className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-500"
+                    />
                     <BauhausTag color={getStatusColor(report.status)} className="absolute top-2 left-2 z-10 text-[8px]">{report.status === 'RESOLVED' ? 'COMPLETED' : report.status}</BauhausTag>
                   </div>
                   <div className="flex-grow p-6 flex flex-col justify-between">
@@ -451,7 +456,10 @@ const CivicReporting = () => {
             {reports.map((report) => (
               <div key={report.id} className="border-b-2 border-r-2 border-black flex flex-col md:flex-row h-full group">
                 <div className="w-full md:w-1/2 aspect-square relative bg-black overflow-hidden">
-                   <img src={report.photoUrl} alt={report.category}
+                   <img
+                    src={report.photoUrl || 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'; }}
+                    alt={report.category}
                     className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-500" />
                     <BauhausTag color={getStatusColor(report.status)} className="absolute top-4 left-4 z-10">{report.status === 'RESOLVED' ? 'COMPLETED' : report.status.replace('_', ' ')}</BauhausTag>
                    <div className="absolute bottom-4 left-4 z-10 bg-black text-white px-2 py-1 flex items-center gap-2 font-black">
@@ -487,7 +495,7 @@ const CivicReporting = () => {
           </div>
           {reports.length === 0 && !loading && (
             <div className="text-center py-24 border-4 border-black bg-gray-50">
-              <h2 className="bauhaus-header text-4xl opacity-20">NO REPORTS FILED IN THIS GRID</h2>
+              <h2 className="bauhaus-header text-4xl opacity-20">NO REPORTS FILED YET</h2>
             </div>
           )}
         </>

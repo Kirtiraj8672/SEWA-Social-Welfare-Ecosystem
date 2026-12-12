@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BauhausButton, BauhausCard, BauhausGrid, BauhausTag } from '../components/BauhausUI';
 import { GraduationCap, BookOpen, Video, FileText, CheckCircle, Award, PlayCircle, Globe } from 'lucide-react';
 import { auth } from '../lib/firebase';
@@ -21,6 +21,7 @@ interface Course {
 }
 
 const Education = () => {
+  const navigate = useNavigate();
   const [courses, setCourses] = useState<Course[]>([]);
   const [externalCourses, setExternalCourses] = useState<Course[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
@@ -159,7 +160,7 @@ const Education = () => {
       id: '1',
       title: 'FIRST AID ESSENTIALS',
       description: 'Learn the basic life-saving techniques every citizen should know. Covers CPR, bleeding control, and choking.',
-      thumbnailUrl: '',
+      thumbnailUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800',
       educatorName: 'SEWA Academy',
       category: 'MEDICAL',
       modules: [
@@ -172,7 +173,7 @@ const Education = () => {
       id: '2',
       title: 'DISASTER MANAGEMENT',
       description: 'How to react during natural disasters like earthquakes, floods, and fires. Preparation and evacuation strategies.',
-      thumbnailUrl: '',
+      thumbnailUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800',
       educatorName: 'SEWA Academy',
       category: 'SAFETY',
       modules: [
@@ -188,7 +189,7 @@ const Education = () => {
     id: `cert-${idx}`,
     title: `${title.toUpperCase()} CERTIFICATION`,
     description: `Official SEWA certification test for ${title}. Pass this test to earn your volunteering badge.`,
-    thumbnailUrl: '',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800',
     educatorName: 'SEWA ACADEMY',
     category: 'CERTIFICATION',
     modules: [{ title: `Review Material for ${title}`, type: 'notes' }],
@@ -239,14 +240,14 @@ const Education = () => {
         <>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-4 border-black pb-8">
             <div>
-              <h1 className="bauhaus-header text-7xl">KNOWLEDGE GRID</h1>
-              <p className="text-xl font-bold uppercase mt-2">CERTIFIED COURSES FOR SOCIAL RESPONSIBILITY</p>
+              <h1 className="bauhaus-header text-7xl">LEARNING HUB</h1>
+              <p className="text-xl font-bold uppercase mt-2">COMMUNITY COURSES & CERTIFICATIONS</p>
             </div>
             <div className="flex gap-4">
               <Link to="/my-courses">
                 <BauhausButton variant="secondary">MY COURSES</BauhausButton>
               </Link>
-              <BauhausButton variant="black">BECOME EDUCATOR</BauhausButton>
+              <BauhausButton variant="black" onClick={() => navigate('/auth')}>BECOME EDUCATOR</BauhausButton>
             </div>
           </div>
 
@@ -323,7 +324,7 @@ const Education = () => {
           <section className="bg-bauhaus-yellow p-12 border-4 border-black grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
              <div className="space-y-6">
                 <h2 className="bauhaus-header text-5xl">CERTIFICATION TRACK</h2>
-                <p className="text-xl font-bold uppercase">Pass our comprehensive 100-question MCQ tests to earn official SEWA volunteering certifications recognized by partner NGOs.</p>
+                <p className="text-xl font-bold uppercase">Complete our practice assessments to test your knowledge and earn SEWA course certificates.</p>
                 <div className="flex gap-4">
                    <div className="w-20 h-20 bg-black flex items-center justify-center text-white border-2 border-white">
                       <Award size={48} />
@@ -334,15 +335,11 @@ const Education = () => {
                 </div>
              </div>
              <div className="bauhaus-card p-8 bg-white space-y-4">
-                <h3 className="font-black text-2xl uppercase">Upcoming Tests</h3>
-                {[
-                  'Blood Donation Protocol',
-                  'Animal Rescue Basics',
-                  'Civic Law for Citizens'
-                ].map((test, i) => (
-                  <div key={i} className="flex justify-between items-center border-b-2 border-black pb-2 last:border-0">
-                     <span className="font-bold uppercase">{test}</span>
-                     <BauhausButton variant="outline" className="text-xs py-1 px-2">Register</BauhausButton>
+                <h3 className="font-black text-2xl uppercase">Available Assessments</h3>
+                {displayCourses.filter(c => c.category === 'CERTIFICATION').slice(0, 4).map((cert) => (
+                  <div key={cert.id} className="flex justify-between items-center border-b-2 border-black pb-2 last:border-0 gap-3">
+                     <span className="font-bold uppercase text-sm">{cert.title.replace(' CERTIFICATION', '')}</span>
+                     <BauhausButton variant="outline" className="text-xs py-1 px-2 shrink-0" onClick={() => handleEnroll(cert)}>Start Test</BauhausButton>
                   </div>
                 ))}
              </div>

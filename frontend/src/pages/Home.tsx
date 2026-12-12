@@ -83,7 +83,7 @@ const HomeView = () => {
             SOCIAL<br />WELFARE<br />ECOSYSTEM
           </h1>
           <p className="text-xl font-bold uppercase mb-8 max-w-md leading-tight">
-            Connecting NGOs, volunteers, and citizens for immediate, verified social impact.
+            Connecting NGOs, volunteers, and local citizens to solve real community needs.
           </p>
           <div className="flex gap-4">
             <BauhausButton variant="black" onClick={() => navigate('/donations')}>Explore Impact</BauhausButton>
@@ -119,9 +119,10 @@ const HomeView = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {trendingDrives.length > 0 ? (
-            trendingDrives.map((drive) => {
+            trendingDrives.map((drive, idx) => {
               const progress = Math.min(100, (drive.currentAmount / drive.targetAmount) * 100);
               const daysLeft = drive.createdAt ? Math.max(0, 30 - Math.floor((Date.now() - drive.createdAt.toMillis()) / (1000 * 60 * 60 * 24))) : 30;
+              const fallbackImg = homeImages[idx % homeImages.length];
               
               return (
                 <motion.div 
@@ -134,7 +135,8 @@ const HomeView = () => {
                 >
                   <div className="relative aspect-video border-b-4 border-black overflow-hidden bg-gray-200">
                     <img 
-                      src={drive.imageUrl || homeImages[Math.floor(Math.random()*3)]} 
+                      src={drive.imageUrl || fallbackImg} 
+                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
                       alt={drive.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       referrerPolicy="no-referrer"
@@ -241,9 +243,9 @@ const HomeView = () => {
           >
             <div className="flex items-center gap-4 mb-4">
               <DollarSign className="text-bauhaus-black" size={48} />
-              <div className="text-2xl font-black">IMPACT GRID</div>
+              <div className="text-2xl font-black">ACTIVE CAUSES</div>
             </div>
-            <p className="text-xs font-bold uppercase">Contribute to active donation drives for social impact.</p>
+            <p className="text-xs font-bold uppercase">Support verified fundraisers in your community.</p>
           </BauhausCard>
 
           <BauhausCard 
@@ -282,7 +284,7 @@ const HomeView = () => {
         <div className="max-w-2xl z-10">
 
           <h2 className="bauhaus-header text-6xl mb-4">ACTIVE DRIVES</h2>
-          <p className="text-xl font-bold uppercase">Work with verified organizations to make a difference in your community. Join 500+ active volunteer drives today.</p>
+          <p className="text-xl font-bold uppercase">Team up with verified local NGOs and sign up for upcoming volunteer drives near you.</p>
         </div>
         <BauhausButton variant="secondary" className="text-3xl py-6" onClick={() => navigate('/auth')}>
           JOIN NOW
@@ -313,7 +315,7 @@ const HomeView = () => {
               </div>
               <div className="w-2/3 p-8 flex flex-col justify-center">
                  <h3 className="text-3xl font-black mb-2 uppercase">Disaster Relief</h3>
-                 <p className="mb-4 font-medium uppercase opacity-70">8 Modules • 100 MCQ Test</p>
+                 <p className="mb-4 font-medium uppercase opacity-70">8 Modules • Assessment Included</p>
                  <button onClick={() => navigate('/edu')} className="bg-black text-white px-6 py-2 font-black uppercase self-start hover:bg-bauhaus-red">Enroll</button>
               </div>
            </div>

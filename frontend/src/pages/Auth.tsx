@@ -272,10 +272,10 @@ const LeftPanel: React.FC<{ isLogin: boolean; selectedRole: typeof ROLE_OPTIONS[
         </h1>
         <p className="text-lg font-bold uppercase leading-tight max-w-xs opacity-90">
           {isLogin
-            ? 'Sign in to continue your social impact journey.'
+            ? 'Sign in to access your SEWA account and local community tools.'
             : selectedRole
             ? selectedRole.description
-            : 'Select your role to unlock your personalized SEWA portal.'}
+            : 'Choose a role to set up your SEWA account.'}
         </p>
       </div>
 

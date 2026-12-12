@@ -108,7 +108,7 @@ const Profile = () => {
     }
   };
 
-  if (loading) return <div className="p-24 text-center bauhaus-header text-4xl">DECRYPTING IDENTITY...</div>;
+  if (loading) return <div className="p-24 text-center bauhaus-header text-4xl">LOADING PROFILE...</div>;
 
   return (
     <div className="space-y-12 pb-24">
@@ -163,7 +163,7 @@ const Profile = () => {
            <div className="border-4 border-black p-6 bg-bauhaus-blue text-white">
               <div className="text-[10px] font-black uppercase mb-4 tracking-widest opacity-50 text-white">CITIZEN BRIEF</div>
               <p className="font-bold text-lg leading-tight uppercase italic whitespace-pre-wrap">
-                 {userData?.bio || "No profile brief provided. Update your bio to let the ecosystem know your mission goals."}
+                 {userData?.bio || "No bio added yet. Edit your profile to share how you'd like to help."}
               </p>
            </div>
 
@@ -211,7 +211,7 @@ const Profile = () => {
                    </div>
                  ))}
                  {donations.length === 0 && (
-                   <div className="p-8 text-center text-xs font-black uppercase opacity-20">NO RECENT DONATION RECORDS DETECTED</div>
+                   <div className="p-8 text-center text-xs font-black uppercase opacity-20">NO DONATION RECORDS YET</div>
                  )}
               </div>
            </section>
@@ -239,7 +239,7 @@ const Profile = () => {
                    </div>
                  ))}
                  {volunteering.length === 0 && (
-                   <div className="p-8 text-center text-xs font-black uppercase opacity-20">NO RECENT VOLUNTEERING RECORDS DETECTED</div>
+                   <div className="p-8 text-center text-xs font-black uppercase opacity-20">NO VOLUNTEERING RECORDS YET</div>
                  )}
               </div>
            </section>

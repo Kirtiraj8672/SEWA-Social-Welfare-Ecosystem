@@ -338,7 +338,8 @@ const GovernmentDashboard = () => {
               {/* Photo */}
               <div className="w-full md:w-40 h-40 bg-black shrink-0 overflow-hidden">
                 <img
-                  src={report.photoUrl}
+                  src={report.photoUrl || 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'}
+                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=800&auto=format&fit=crop'; }}
                   alt={report.category}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />

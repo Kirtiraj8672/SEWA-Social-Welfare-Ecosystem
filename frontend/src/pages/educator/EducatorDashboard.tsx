@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { BauhausButton, BauhausCard } from '../../components/BauhausUI';
 import { GraduationCap, Video, FileText, Plus, Trash, CheckCircle, BarChart3, Users, Award } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -21,6 +22,7 @@ interface Course {
 }
 
 const EducatorDashboard = () => {
+  const navigate = useNavigate();
   const [courses, setCourses] = useState<Course[]>([]);
   const [isEducator, setIsEducator] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -207,8 +209,7 @@ const EducatorDashboard = () => {
               </div>
             </div>
             <div className="p-4 border-t-4 border-black bg-gray-50 flex justify-between items-center">
-               <button className="text-[10px] font-black uppercase hover:text-bauhaus-blue">Edit Content →</button>
-               <button className="text-[10px] font-black uppercase text-red-600 hover:underline"><Trash size={14}/></button>
+               <button type="button" onClick={() => navigate('/edu')} className="text-[10px] font-black uppercase hover:text-bauhaus-blue">View in Catalog →</button>
             </div>
           </motion.div>
         ))}

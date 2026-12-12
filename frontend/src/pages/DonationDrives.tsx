@@ -157,11 +157,11 @@ const DonationDrives = () => {
           return {
             id: item.id,
             title: item.fields?.title || 'Humanitarian Update',
-            description: "Global humanitarian response and urgent relief requirements for ongoing crises.",
-            url: item.href?.replace('api.', '') || '#', // Simple heuristic for web URL
+            description: 'Latest humanitarian situation report and field response update via ReliefWeb.',
+            url: item.fields?.url || item.href?.replace('api.', '') || 'https://reliefweb.int',
             source: item.fields?.source?.[0]?.name || 'ReliefWeb',
             date: item.fields?.date?.created ? new Date(item.fields.date.created).toLocaleDateString() : new Date().toLocaleDateString(),
-            imageUrl: `https://images.unsplash.com/photo-1469571480357-0a8a01699b82?q=80&w=800&auto=format&fit=crop`,
+            imageUrl: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=800',
             lat: coord[0],
             lng: coord[1]
           };
@@ -252,10 +252,10 @@ const DonationDrives = () => {
           />
         </div>
         <div className="relative z-10 p-12 max-w-2xl bg-white/90 backdrop-blur-sm border-r-8 border-black h-full flex flex-col justify-center">
-          <div className="bg-bauhaus-red text-white text-xs font-black px-3 py-1 uppercase inline-block w-fit mb-6 shadow-[4px_4px_0px_0px_black]">Collective Impact Lab</div>
-          <h1 className="bauhaus-header text-7xl line-clamp-3 leading-[0.8] mb-8 uppercase">FUND THE FEED FOR FUTURE.</h1>
+          <div className="bg-bauhaus-red text-white text-xs font-black px-3 py-1 uppercase inline-block w-fit mb-6 shadow-[4px_4px_0px_0px_black]">Community Fundraising</div>
+          <h1 className="bauhaus-header text-7xl line-clamp-3 leading-[0.8] mb-8 uppercase">FUND CAUSES THAT MATTER.</h1>
           <p className="text-lg font-black uppercase tracking-tight mb-10 leading-tight">
-            Transaprent, direct, and verified funding for people and causes that matter to you.
+            Transparent, direct funding for verified local causes and urgent needs.
           </p>
           <div className="flex gap-4">
             <BauhausButton variant="black" onClick={() => setIsCreating(true)}>
@@ -282,7 +282,7 @@ const DonationDrives = () => {
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-4 border-b-4 border-black">
         <div>
-          <h2 className="bauhaus-header text-5xl uppercase">Active Impact Collectives</h2>
+          <h2 className="bauhaus-header text-5xl uppercase">Active Fundraisers</h2>
           <p className="text-sm font-black uppercase opacity-60">Verified fundraisers looking for support right now</p>
         </div>
         <div className="flex gap-4">
@@ -308,6 +308,7 @@ const DonationDrives = () => {
               <div className="relative aspect-[4/3] border-b-4 border-black overflow-hidden bg-gray-200">
                 <img 
                    src={drive.imageUrl || `https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop`} 
+                   onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop'; }}
                    alt={drive.title}
                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                    referrerPolicy="no-referrer"
@@ -434,7 +435,8 @@ const DonationDrives = () => {
               
               <div className="relative aspect-video border-b-4 border-black overflow-hidden bg-gray-200 z-10">
                 <img 
-                   src={drive.imageUrl} 
+                   src={drive.imageUrl || 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=800'} 
+                   onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=800'; }}
                    alt={drive.title}
                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
                    referrerPolicy="no-referrer"
@@ -484,7 +486,7 @@ const DonationDrives = () => {
               className="bg-white border-4 border-black w-full max-w-xl p-8 relative"
             >
               <button onClick={() => setIsCreating(false)} className="absolute top-4 right-4 hover:text-bauhaus-red font-black uppercase transition-colors">Close [X]</button>
-              <h2 className="bauhaus-header text-4xl mb-8 uppercase">Launch Collective</h2>
+              <h2 className="bauhaus-header text-4xl mb-8 uppercase">Start a Fundraiser</h2>
               <form onSubmit={handleCreateDrive} className="space-y-6">
                 <div className="space-y-2">
                   <label className="text-xs font-black uppercase tracking-widest">DRIVE TITLE</label>
@@ -546,7 +548,7 @@ const DonationDrives = () => {
                   </div>
                 </div>
                 
-                <BauhausButton type="submit" variant="black" className="w-full text-xl py-6 mt-4">DEPLOY DRIVE →</BauhausButton>
+                <BauhausButton type="submit" variant="black" className="w-full text-xl py-6 mt-4">PUBLISH FUNDRAISER →</BauhausButton>
               </form>
             </motion.div>
           </motion.div>
@@ -568,25 +570,25 @@ const DonationDrives = () => {
               
               {/* Left: Campaign Summary */}
               <div className="p-12 space-y-8 border-b-4 lg:border-b-0 lg:border-r-4 border-black">
-                <div className="text-[10px] font-black uppercase tracking-widest opacity-50">TRUSTED CONTRIBUTION GATE</div>
+                <div className="text-[10px] font-black uppercase tracking-widest opacity-50">SECURE DONATION CHECKOUT</div>
                 <h2 className="bauhaus-header text-5xl uppercase leading-none">{selectedDrive.title}</h2>
                 <div className="space-y-4">
                    <div className="flex items-center gap-4 text-xs font-black uppercase">
                       <ShieldCheck size={20} className="text-green-600" />
-                      SECURE ECOSYSTEM TRANSACTION
+                      VERIFIED FUNDRAISER
                    </div>
                    <div className="flex items-center gap-4 text-xs font-black uppercase">
                       <Globe size={20} className="text-bauhaus-blue" />
-                      100% TRANSPARENCY ON BLOCKCHAIN
+                      DIRECT PAYPAL CHECKOUT
                    </div>
                    <div className="flex items-center gap-4 text-xs font-black uppercase">
                       <Heart size={20} className="text-bauhaus-red" />
-                      DIRECT SOCIAL IMPACT LOG
+                      INSTANT DONATION RECEIPT
                    </div>
                 </div>
                 
                 <div className="bg-gray-100 p-6 border-2 border-black italic font-bold">
-                   "Every dollar contributed through this pipeline is tracked via the Global Impact Ledger (GIL)."
+                   "Every contribution is recorded directly to this campaign's live total."
                 </div>
               </div>
 
@@ -611,7 +613,7 @@ const DonationDrives = () => {
                    
                    {!donationAmount || parseFloat(donationAmount) <= 0 ? (
                      <div className="bg-black text-white p-4 font-black uppercase text-center opacity-50">
-                        ENTER AMOUNT TO UNLOCK PAYMENT
+                        ENTER AN AMOUNT TO CONTINUE
                      </div>
                    ) : (
                      <div className="bg-white p-4 border-4 border-black">

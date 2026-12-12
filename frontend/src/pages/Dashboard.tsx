@@ -177,7 +177,7 @@ const Dashboard = () => {
             <div>
               <h1 className="bauhaus-header text-6xl leading-none">{userData?.name || 'USER'}</h1>
               <p className="text-[10px] font-black uppercase tracking-[0.3em] bg-bauhaus-red text-white px-2 py-0.5 inline-block mt-2">
-                MISSION CONTROL / {role.toUpperCase()}
+                DASHBOARD / {role.toUpperCase()}
               </p>
             </div>
           </div>
@@ -198,7 +198,7 @@ const Dashboard = () => {
         {/* Section 01: Metrics */}
         <section className="md:col-span-3 border-b-4 md:border-b-0 md:border-r-4 border-black p-5 flex flex-col bg-[#FAFAFA]">
           <div className="text-[10px] font-black uppercase mb-6 tracking-widest opacity-50">
-            01. {role.toUpperCase()} METRIC MATRIX
+            01. {role.toUpperCase()} SUMMARY
             {liveStats && <span className="ml-2 text-green-600">● LIVE</span>}
           </div>
           <div className="space-y-4">

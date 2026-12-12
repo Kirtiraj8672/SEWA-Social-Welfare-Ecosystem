@@ -23,7 +23,10 @@ const MyCourses = () => {
   
   useEffect(() => {
     const fetchEnrollments = async () => {
-      if (!auth.currentUser) return;
+      if (!auth.currentUser) {
+        setLoading(false);
+        return;
+      }
       try {
         const response = await enrollmentsApi.getByUser(auth.currentUser.uid);
         
@@ -52,7 +55,7 @@ const MyCourses = () => {
     ? Math.round(courses.reduce((acc, c) => acc + c.progress, 0) / courses.length) 
     : 0;
 
-  if (loading) return <div className="p-24 text-center bauhaus-header text-4xl">LINKING ACADEMIC RECORDS...</div>;
+  if (loading) return <div className="p-24 text-center bauhaus-header text-4xl">LOADING YOUR COURSES...</div>;
 
   return (
     <div className="space-y-12 pb-24">
@@ -64,8 +67,8 @@ const MyCourses = () => {
           >
             ← BACK TO CATALOG
           </button>
-          <h1 className="bauhaus-header text-7xl uppercase">Academic Log</h1>
-          <p className="text-xl font-bold uppercase mt-2">Personal skill acquisition pipeline</p>
+          <h1 className="bauhaus-header text-7xl uppercase">My Courses</h1>
+          <p className="text-xl font-bold uppercase mt-2">Track your enrolled courses and certificates</p>
         </div>
         <BauhausButton variant="black" onClick={() => navigate('/edu')}>ENROLL IN NEW +</BauhausButton>
       </div>
@@ -139,9 +142,17 @@ const MyCourses = () => {
            {courses.length === 0 && (
               <div className="p-12 border-4 border-black border-dashed flex flex-col items-center justify-center text-center space-y-4">
                 <BookOpen size={48} className="opacity-20" />
-                <div className="text-2xl font-black uppercase opacity-40 tracking-widest leading-none">Expansion slot available</div>
-                <p className="text-xs font-black uppercase italic opacity-60">You are not enrolled in any courses yet</p>
-                <BauhausButton variant="outline" onClick={() => navigate('/edu')}>BROWSE CATALOG</BauhausButton>
+                <div className="text-2xl font-black uppercase opacity-40 tracking-widest leading-none">
+                  {auth.currentUser ? 'No Courses Yet' : 'Sign In to View Courses'}
+                </div>
+                <p className="text-xs font-black uppercase italic opacity-60">
+                  {auth.currentUser
+                    ? 'You are not enrolled in any courses yet'
+                    : 'Log in to track your course progress and earned certificates'}
+                </p>
+                <BauhausButton variant="outline" onClick={() => navigate(auth.currentUser ? '/edu' : '/auth')}>
+                  {auth.currentUser ? 'BROWSE CATALOG' : 'SIGN IN'}
+                </BauhausButton>
              </div>
            )}
         </div>

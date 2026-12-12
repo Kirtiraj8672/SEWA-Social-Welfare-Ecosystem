@@ -126,8 +126,8 @@ const BloodDonation = () => {
              <Bell className="text-bauhaus-red" size={60} />
           </div>
           <div>
-            <h2 className="bauhaus-header text-6xl leading-none">EMERGENCY RADAR</h2>
-            <p className="text-xl font-bold uppercase">Real-time alerts for critical blood requirements in your proximity.</p>
+            <h2 className="bauhaus-header text-6xl leading-none">BLOOD REQUESTS</h2>
+            <p className="text-xl font-bold uppercase">Urgent blood requirements posted by local hospitals and citizens.</p>
           </div>
         </div>
         <BauhausButton variant="secondary" className="px-12 py-6 text-2xl" onClick={() => setIsRequesting(true)}>

@@ -248,8 +248,8 @@ function PublicNavbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           <div className="flex items-center">
-            <Link to="/" className="flex items-baseline gap-4 hover:text-bauhaus-red transition-colors">
-              <h1 className="text-4xl font-black uppercase tracking-tighter leading-none">S E W A</h1>
+            <Link to="/" className="flex items-baseline gap-4 hover:text-bauhaus-red transition-colors shrink-0">
+              <h1 className="text-4xl font-black uppercase tracking-tighter leading-none whitespace-nowrap">S E W A</h1>
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-8">
@@ -587,7 +587,6 @@ function FooterNewsletter() {
     setEmail('');
     setTimeout(() => setSubmitted(false), 4000);
   };
-  0
   if (submitted) {
     return (
       <div className="flex items-center gap-2 border-2 border-green-400 p-3 text-green-400">
@@ -625,15 +624,17 @@ function PublicFooter() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
         <div>
           <h4 className="text-4xl font-black uppercase mb-4 tracking-tighter">SEWA</h4>
-          <p className="font-medium opacity-80">Social Welfare Ecosystem - Building a better society through civic action</p>
+          <p className="font-medium opacity-80">Connecting citizens, volunteers, and NGOs for local civic action.</p>
         </div>
         <div>
           <h5 className="font-black uppercase mb-4 text-xl">Quick Links</h5>
           <div className="space-y-2 flex flex-col font-bold uppercase">
             <Link to="/civic" className="hover:text-bauhaus-yellow">Report Issue</Link>
             <Link to="/blood" className="hover:text-bauhaus-red">Blood Alerts</Link>
+            <Link to="/donations" className="hover:text-bauhaus-yellow">Donations</Link>
             <Link to="/volunteer" className="hover:text-bauhaus-yellow">Volunteer</Link>
             <Link to="/animal" className="hover:text-bauhaus-blue">Rescue Animals</Link>
+            <Link to="/edu" className="hover:text-bauhaus-yellow">Courses</Link>
           </div>
         </div>
         <div className="flex flex-col justify-between">
